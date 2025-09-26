@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lernpläne</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Lernpläne</h1>
+    {% for p in plans %}
+        <div class="plan">
+            <h2>{{ p.goal }}</h2>
+            {% if p.plan %}
+                <ul>
+                    {% for day in p.plan %}
+                        <li>
+                            <strong>Tag {{ day.day }} - {{ day.topic }}</strong><br>
+                            Übung: {{ day.exercise }}<br>
+                            Quiz: {{ day.quiz | join(", ") }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Plan konnte nicht geladen werden.</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>
